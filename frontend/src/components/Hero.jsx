@@ -1,46 +1,11 @@
-import { useRef } from 'react';
-
 export default function Hero() {
-  const glowRef = useRef(null);
-  const rafRef = useRef(0);
-  const lastPosRef = useRef({ x: 0, y: 0 });
-
-  function handlePointerMove(e) {
-    if (!glowRef.current) return;
-    if (e.pointerType !== 'mouse') return;
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    lastPosRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    };
-
-    if (rafRef.current) return;
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = 0;
-      const { x, y } = lastPosRef.current;
-
-      // Center the glow around the cursor
-      glowRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    });
-  }
+  const profileSrc = `${import.meta.env.BASE_URL}profile.png`;
 
   return (
     <section
       id="home"
-      className="relative isolate overflow-hidden"
-      onPointerMove={handlePointerMove}
+      className="relative"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900" />
-      <div className="pointer-events-none absolute -top-24 left-[-120px] -z-10 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" />
-      <div className="pointer-events-none absolute -top-28 right-[-120px] -z-10 h-72 w-72 rounded-full bg-sky-500/15 blur-3xl" />
-      <div
-        ref={glowRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 -z-10 hidden h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-3xl md:block motion-reduce:hidden"
-        style={{ transform: 'translate3d(50%, 35%, 0)' }}
-      />
-
       <div className="mx-auto grid min-h-[calc(100svh-72px)] max-w-5xl items-center px-4 py-16">
         <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
           <div className="animate-fade-up">
@@ -83,7 +48,7 @@ export default function Hero() {
           <div className="animate-fade md:translate-y-6 md:justify-self-end">
             <div className="rounded-full bg-white/5 p-2 shadow-sm ring-1 ring-white/10">
               <img
-                src="/profile.png"
+                src={profileSrc}
                 alt="Gam profile"
                 width="168"
                 height="168"
