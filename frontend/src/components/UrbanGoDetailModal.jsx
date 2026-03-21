@@ -11,6 +11,7 @@ const TECHNOLOGIES = [
   'MongoDB',
   'JWT',
   'REST API',
+  'Gemini API',
   'External APIs (HSL, Events, Weather)',
 ];
 
@@ -117,8 +118,8 @@ export default function UrbanGoDetailModal({ isOpen, onClose, initialFocusRef })
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   UrbanGo is a full-stack web application that combines event discovery with real-time public transport data. It
                   allows users to explore events across Helsinki, Espoo, Kauniainen, and Vantaa while efficiently planning routes
-                  using integrated APIs. The platform demonstrates how open data and modern web technologies can be combined to
-                  improve urban experiences.
+                  using integrated APIs. It also includes AI features powered by the Gemini API, such as a chatbot that recommends
+                  events to help users decide what to do next.
                 </p>
               </section>
 
@@ -129,7 +130,7 @@ export default function UrbanGoDetailModal({ isOpen, onClose, initialFocusRef })
                   <li>Real-time public transport route planning (HSL API)</li>
                   <li>User authentication using JWT</li>
                   <li>Favorites system for saving events</li>
-                  <li>AI-powered event recommendations</li>
+                  <li>AI chatbot for event recommendations (Gemini API)</li>
                   <li>Integration with multiple external APIs (events, transport, weather)</li>
                   <li>Responsive UI built with React and Tailwind</li>
                   <li>Admin dashboard for user and content management</li>

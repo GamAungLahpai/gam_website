@@ -1,6 +1,5 @@
 const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
+  { label: 'About Me', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -17,7 +16,7 @@ export default function Navbar() {
           Gam
         </a>
 
-        <nav className="hidden items-center gap-6 text-sm md:flex" aria-label="Primary">
+        <nav className="flex items-center gap-4 text-sm sm:gap-6" aria-label="Primary">
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -28,13 +27,6 @@ export default function Navbar() {
             </a>
           ))}
         </nav>
-
-        <a
-          href="#contact"
-          className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-slate-100 no-underline shadow-sm ring-1 ring-white/10 transition hover:bg-white/15 hover:ring-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-0"
-        >
-          Contact
-        </a>
       </div>
     </header>
   );

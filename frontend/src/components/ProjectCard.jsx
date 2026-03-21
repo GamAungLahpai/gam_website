@@ -10,14 +10,21 @@ export default function ProjectCard({
   githubUrl,
   openButtonRef,
   demoVideoSrc,
+  demoImageSrc,
+  demoImageAlt,
   demoLabel = 'Demo of project',
 }) {
   const previewVideoRef = useRef(null);
   const [previewError, setPreviewError] = useState(false);
 
   useEffect(() => {
+    setPreviewError(false);
+  }, [demoVideoSrc, demoImageSrc]);
+
+  useEffect(() => {
     const video = previewVideoRef.current;
     if (!video) return;
+    if (!demoVideoSrc) return;
 
     const showFirstFrame = () => {
       try {
@@ -56,7 +63,7 @@ export default function ProjectCard({
         </a>
       </div>
 
-      {demoVideoSrc && (
+      {(demoVideoSrc || demoImageSrc) && (
         <button
           type="button"
           onClick={onOpen}
@@ -68,15 +75,25 @@ export default function ProjectCard({
           </div>
           <div className="relative mt-3 aspect-video">
             {!previewError ? (
-              <video
-                ref={previewVideoRef}
-                className="h-full w-full object-cover"
-                src={demoVideoSrc}
-                muted
-                playsInline
-                preload="metadata"
-                onError={() => setPreviewError(true)}
-              />
+              demoVideoSrc ? (
+                <video
+                  ref={previewVideoRef}
+                  className="h-full w-full object-cover"
+                  src={demoVideoSrc}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  onError={() => setPreviewError(true)}
+                />
+              ) : (
+                <img
+                  className="h-full w-full object-cover"
+                  src={demoImageSrc}
+                  alt={demoImageAlt || demoLabel}
+                  loading="lazy"
+                  onError={() => setPreviewError(true)}
+                />
+              )
             ) : (
               <div className="h-full w-full bg-gradient-to-br from-slate-900 to-slate-800" />
             )}
@@ -90,7 +107,7 @@ export default function ProjectCard({
                 </span>
                 {previewError && (
                   <span className="text-[11px] font-medium text-slate-200/90">
-                    Demo video
+                    Preview
                   </span>
                 )}
               </div>
