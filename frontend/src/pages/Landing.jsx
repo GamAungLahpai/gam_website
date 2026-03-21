@@ -7,6 +7,7 @@ import { GitHubIcon, LinkedInIcon, MailIcon } from '../components/icons.jsx';
 
 export default function Landing() {
   const emailAddress = 'gamt@metropolia.fi';
+  const cvUrl = `${import.meta.env.BASE_URL}CV_Twe_He_Gam_Aung.pdf`;
   const [isVisaModalOpen, setIsVisaModalOpen] = useState(false);
   const [isUrbanGoModalOpen, setIsUrbanGoModalOpen] = useState(false);
   const [isNoteVaultModalOpen, setIsNoteVaultModalOpen] = useState(false);
@@ -80,7 +81,7 @@ export default function Landing() {
           className="pointer-events-none absolute left-0 top-0 -z-10 hidden h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-3xl md:block motion-reduce:hidden"
           style={{ transform: 'translate3d(50%, 35%, 0)' }}
         />
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-[380px_1fr] lg:gap-16">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 lg:grid-cols-[380px_1fr] lg:gap-16">
           <aside className="md:sticky md:top-16 md:self-start md:max-h-[calc(100svh-64px)] md:overflow-auto">
             <div className="animate-fade-up">
               <div className="w-fit rounded-full bg-white/5 p-2 ring-1 ring-white/10">
@@ -160,6 +161,16 @@ export default function Landing() {
                     </span>
                   )}
                 </div>
+              </div>
+
+              <div className="mt-6">
+                <a
+                  href={cvUrl}
+                  download
+                  className="inline-flex items-center justify-center rounded-lg bg-white px-3 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/20"
+                >
+                  Download CV
+                </a>
               </div>
             </div>
           </aside>
