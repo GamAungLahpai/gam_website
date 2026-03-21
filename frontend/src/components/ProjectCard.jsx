@@ -26,20 +26,54 @@ export default function ProjectCard({
     if (!video) return;
     if (!demoVideoSrc) return;
 
+    let cancelled = false;
+
     const showFirstFrame = () => {
       try {
         // Nudge time so the first frame paints on some browsers.
-        if (video.currentTime === 0) video.currentTime = 0.01;
+        if (video.currentTime === 0) video.currentTime = 0.05;
       } catch {
         // ignore
       }
     };
 
+    const primeFirstFrame = async () => {
+      // iOS Safari often won't render a frame until playback starts.
+      // We keep it muted and immediately pause to avoid visible autoplay.
+      try {
+        showFirstFrame();
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          await playPromise;
+        }
+        if (cancelled) return;
+        video.pause();
+        showFirstFrame();
+      } catch {
+        // ignore
+      }
+    };
+
+    const onLoadedData = () => {
+      showFirstFrame();
+      void primeFirstFrame();
+    };
+
     video.addEventListener('loadedmetadata', showFirstFrame);
-    video.addEventListener('loadeddata', showFirstFrame);
+    video.addEventListener('loadeddata', onLoadedData);
+
+    // Kick off loading so we have enough data to paint a frame.
+    try {
+      video.load();
+    } catch {
+      // ignore
+    }
+
+    void primeFirstFrame();
     return () => {
+      cancelled = true;
       video.removeEventListener('loadedmetadata', showFirstFrame);
-      video.removeEventListener('loadeddata', showFirstFrame);
+      video.removeEventListener('loadeddata', onLoadedData);
     };
   }, [demoVideoSrc]);
 
@@ -82,7 +116,7 @@ export default function ProjectCard({
                   src={demoVideoSrc}
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   onError={() => setPreviewError(true)}
                 />
               ) : (
