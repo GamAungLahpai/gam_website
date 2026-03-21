@@ -37,19 +37,20 @@ export default function Hero() {
 
           <div className="animate-fade-up space-y-4 text-slate-300 [animation-delay:120ms]">
             <p className="max-w-2xl leading-relaxed">
-              I’m a Software Engineering student at Metropolia University of Applied Sciences in Finland, specializing in Machine
-              Learning. I focus on building practical applications and improving through hands-on development.
+              I am a Software Engineering student at Metropolia University of Applied Sciences, Finland, specializing in Machine
+              Learning. I have hands-on experience in full-stack development, DevOps, and system design, with a focus on building
+              practical and scalable applications.
             </p>
 
             <p className="max-w-2xl leading-relaxed">
-              I have experience across full-stack development, DevOps, and system design — including CI/CD pipelines using Jenkins
-              and Docker, integrating real-time APIs, and developing structured systems with clean architecture principles.
+              My work includes developing CI/CD pipelines using Jenkins and Docker, integrating real-time APIs, and designing
+              structured systems using clean architecture principles. I enjoy solving real-world problems through efficient and
+              maintainable software solutions.
             </p>
 
             <p className="max-w-2xl leading-relaxed">
-              I’m particularly interested in building scalable and maintainable systems, and continuously improving as a developer.
-              My goal is to grow into an engineer who can design and build solutions that are both technically strong and
-              practically useful.
+              I am particularly interested in building scalable systems and continuously improving my technical skills. My goal is
+              to grow into an engineer who can design and deliver reliable, high-quality software in real-world environments.
             </p>
 
             <div className="pt-2">

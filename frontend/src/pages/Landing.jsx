@@ -180,18 +180,18 @@ export default function Landing() {
               <h2 className="sr-only">About</h2>
               <div className="space-y-4 text-base leading-relaxed text-slate-300">
                 <p className="max-w-2xl">
-                  I’m a Software Engineering student at Metropolia University of Applied Sciences in Finland, specializing in Machine
-                  Learning. I focus on building practical applications and improving through hands-on development.
+                  I am a Software Engineering student at Metropolia University of Applied Sciences, Finland, specializing in Machine
+                  Learning. I have hands-on experience in full-stack development, DevOps, and system design, with a focus on
+                  building practical and scalable applications.
                 </p>
                 <p className="max-w-2xl">
-                  I have experience across full-stack development, DevOps, and system design — including CI/CD pipelines using
-                  Jenkins and Docker, integrating real-time APIs, and developing structured systems with clean architecture
-                  principles.
+                  My work includes developing CI/CD pipelines using Jenkins and Docker, integrating real-time APIs, and designing
+                  structured systems using clean architecture principles. I enjoy solving real-world problems through efficient and
+                  maintainable software solutions.
                 </p>
                 <p className="max-w-2xl">
-                  I’m particularly interested in building scalable and maintainable systems, and continuously improving as a
-                  developer. My goal is to grow into an engineer who can design and build solutions that are both technically strong
-                  and practically useful.
+                  I am particularly interested in building scalable systems and continuously improving my technical skills. My goal
+                  is to grow into an engineer who can design and deliver reliable, high-quality software in real-world environments.
                 </p>
                 <p className="pt-2 text-sm text-slate-400">Based in Finland • Open to internships</p>
               </div>
@@ -214,7 +214,7 @@ export default function Landing() {
                   <div className="md:flex-1">
                     <ProjectCard
                       title="NoteVault – DevOps-Driven Note Management System"
-                      description="A JavaFX desktop application for hierarchical note management with CI/CD automation, testing, and containerized deployment."
+                      description="A desktop note management application focused on applying real-world DevOps practices, including CI/CD automation, testing, and containerized deployment for scalable and maintainable software systems."
                       tech={['Java', 'JavaFX', 'JPA (Hibernate)', 'MariaDB', 'Docker', 'Jenkins']}
                       githubUrl="https://github.com/SandipFromPokhara/software-engineering-project"
                       demoImageSrc={`${import.meta.env.BASE_URL}NoteVault.png`}
@@ -234,7 +234,7 @@ export default function Landing() {
                   <div className="md:flex-1">
                     <ProjectCard
                       title="UrbanGo – City Events & Transport Companion"
-                      description="A smart city web application that helps users discover events and plan public transport routes using real-time data across Finland’s capital region."
+                      description="A full-stack web application that enables users to discover local events and plan public transport routes using real-time data and AI-powered recommendations."
                       tech={[
                         "React",
                         "JavaScript",
@@ -263,7 +263,7 @@ export default function Landing() {
                   <div className="md:flex-1">
                     <ProjectCard
                       title="Visa Application Process Simulator"
-                      description="A discrete-event simulation system that models immigration visa workflows, analyzing queues, service efficiency, and processing performance."
+                      description="A simulation system designed to model Finnish immigration visa processing workflows. It analyzes application flow, identifies delays, and evaluates overall system efficiency through realistic process modeling."
                       tech={["Java", "JavaFX", "MVC Architecture", "JPA (Hibernate)", "MariaDB", "JUnit5", "Maven"]}
                       githubUrl="https://github.com/GamAungLahpai/migri_visa_process_simulator"
                       demoVideoSrc={`${import.meta.env.BASE_URL}VisaSimulator.mp4`}

@@ -1,45 +1,49 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import TechBadge from './TechBadge.jsx';
-import { CloseIcon, GitHubIcon, PlayIcon } from './icons.jsx';
+import { useEffect, useMemo, useRef, useState } from "react";
+import TechBadge from "./TechBadge.jsx";
+import { CloseIcon, GitHubIcon, PlayIcon } from "./icons.jsx";
 
 const TECHNOLOGIES = [
-  'React',
-  'JavaScript',
-  'Tailwind CSS',
-  'Node.js',
-  'Express.js',
-  'MongoDB',
-  'JWT',
-  'REST API',
-  'Gemini API',
-  'External APIs (HSL, Events, Weather)',
+  "React",
+  "JavaScript",
+  "Tailwind CSS",
+  "Node.js",
+  "Express.js",
+  "MongoDB",
+  "JWT",
+  "REST API",
+  "Gemini API",
+  "External APIs (HSL, Events, Weather)",
 ];
 
-export default function UrbanGoDetailModal({ isOpen, onClose, initialFocusRef }) {
+export default function UrbanGoDetailModal({
+  isOpen,
+  onClose,
+  initialFocusRef,
+}) {
   const closeBtnRef = useRef(null);
   const videoRef = useRef(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
-  const titleId = useMemo(() => 'urbango-title', []);
-  const descId = useMemo(() => 'urbango-desc', []);
+  const titleId = useMemo(() => "urbango-title", []);
+  const descId = useMemo(() => "urbango-desc", []);
 
   useEffect(() => {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
     closeBtnRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
       initialFocusRef?.current?.focus?.();
     };
   }, [isOpen, onClose, initialFocusRef]);
@@ -54,7 +58,7 @@ export default function UrbanGoDetailModal({ isOpen, onClose, initialFocusRef })
 
   if (!isOpen) return null;
 
-  const githubUrl = 'https://github.com/SandipFromPokhara/urban-go';
+  const githubUrl = "https://github.com/SandipFromPokhara/urban-go";
   const videoSrc = `${import.meta.env.BASE_URL}UrbanGo.mp4`;
 
   function togglePlay() {
@@ -69,7 +73,10 @@ export default function UrbanGoDetailModal({ isOpen, onClose, initialFocusRef })
   }
 
   return (
-    <div role="presentation" className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm">
+    <div
+      role="presentation"
+      className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
+    >
       <div className="mx-auto flex h-full max-w-5xl items-end px-4 py-6 sm:items-center">
         <div
           role="dialog"
@@ -84,8 +91,9 @@ export default function UrbanGoDetailModal({ isOpen, onClose, initialFocusRef })
                 UrbanGo – City Events & Transport Companion
               </h2>
               <p id={descId} className="mt-1 text-sm text-slate-300">
-                A smart city web application that helps users discover events and plan public transport routes using real-time data
-                across Finland’s capital region.
+                A full-stack web application that enables users to discover
+                local events and plan public transport routes using real-time
+                data and AI-powered recommendations.
               </p>
             </div>
 
@@ -116,53 +124,84 @@ export default function UrbanGoDetailModal({ isOpen, onClose, initialFocusRef })
               <section>
                 <h3 className="text-sm font-semibold text-white">Overview</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  UrbanGo is a full-stack web application that combines event discovery with real-time public transport data. It
-                  allows users to explore events across Helsinki, Espoo, Kauniainen, and Vantaa while efficiently planning routes
-                  using integrated APIs. It also includes AI features powered by the Gemini API, such as a chatbot that recommends
-                  events to help users decide what to do next.
+                  UrbanGo is a full-stack web application that integrates event
+                  discovery with real-time public transport data across
+                  Finland’s capital region. It combines multiple external APIs
+                  and AI-powered features to deliver personalized
+                  recommendations and efficient route planning.
                 </p>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">Key features</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Key features
+                </h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
-                  <li>Event discovery with filtering and search functionality</li>
-                  <li>Real-time public transport route planning (HSL API)</li>
-                  <li>User authentication using JWT</li>
-                  <li>Favorites system for saving events</li>
-                  <li>AI chatbot for event recommendations (Gemini API)</li>
-                  <li>Integration with multiple external APIs (events, transport, weather)</li>
-                  <li>Responsive UI built with React and Tailwind</li>
-                  <li>Admin dashboard for user and content management</li>
+                  <li>
+                    Event discovery with filtering and search functionality
+                  </li>
+                  <li>
+                    Real-time public transport route planning using HSL API
+                  </li>
+                  <li>AI-powered event recommendations using Gemini API</li>
+                  <li>User authentication and session management using JWT</li>
+                  <li>
+                    Integration with multiple external APIs (events, transport,
+                    weather)
+                  </li>
+                  <li>Responsive UI built with React and Tailwind CSS</li>
                 </ul>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">My contribution</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  My contribution
+                </h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
-                  <li>Worked as a full-stack developer contributing to both frontend and backend features</li>
-                  <li>Implemented UI components using React and Tailwind CSS</li>
-                  <li>Contributed to API integration and data handling</li>
-                  <li>Participated in system design and feature development across multiple sprints</li>
-                  <li>Collaborated using GitHub, Agile workflow, and Scrum practices</li>
+                  <li>
+                    Worked as a full-stack developer across frontend and backend
+                    components
+                  </li>
+                  <li>Built responsive UI using React and Tailwind CSS</li>
+                  <li>Integrated external APIs and managed data flow</li>
+                  <li>Participated in system design and feature development</li>
+                  <li>
+                    Collaborated using Agile methodology and GitHub workflows
+                  </li>
                 </ul>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">Learning & challenges</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Learning & challenges
+                </h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
-                  <li>Gained experience building a full-stack MERN-style application</li>
-                  <li>Learned to integrate multiple external APIs into a unified system</li>
+                  <li>
+                    Gained experience building a full-stack MERN-style
+                    application
+                  </li>
+                  <li>
+                    Learned to integrate multiple external APIs into a unified
+                    system
+                  </li>
                   <li>Improved understanding of authentication using JWT</li>
-                  <li>Strengthened skills in scalable system design and modular architecture</li>
-                  <li>Enhanced teamwork through Agile development and sprint-based workflow</li>
+                  <li>
+                    Strengthened skills in scalable system design and modular
+                    architecture
+                  </li>
+                  <li>
+                    Enhanced teamwork through Agile development and sprint-based
+                    workflow
+                  </li>
                 </ul>
               </section>
             </div>
 
             <aside className="space-y-6">
               <section>
-                <h3 className="text-sm font-semibold text-white">Technologies</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Technologies
+                </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {TECHNOLOGIES.map((t) => (
                     <TechBadge key={t}>{t}</TechBadge>

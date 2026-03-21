@@ -1,43 +1,47 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import TechBadge from './TechBadge.jsx';
-import { CloseIcon, GitHubIcon, PlayIcon } from './icons.jsx';
+import { useEffect, useMemo, useRef, useState } from "react";
+import TechBadge from "./TechBadge.jsx";
+import { CloseIcon, GitHubIcon, PlayIcon } from "./icons.jsx";
 
 const TECHNOLOGIES = [
-  'Java',
-  'JavaFX',
-  'MVC Architecture',
-  'JPA (Hibernate)',
-  'MariaDB',
-  'JUnit5',
-  'Maven',
+  "Java",
+  "JavaFX",
+  "MVC Architecture",
+  "JPA (Hibernate)",
+  "MariaDB",
+  "JUnit5",
+  "Maven",
 ];
 
-export default function ProjectDetailModal({ isOpen, onClose, initialFocusRef }) {
+export default function ProjectDetailModal({
+  isOpen,
+  onClose,
+  initialFocusRef,
+}) {
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
   const videoRef = useRef(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
-  const titleId = useMemo(() => 'visa-sim-title', []);
-  const descId = useMemo(() => 'visa-sim-desc', []);
+  const titleId = useMemo(() => "visa-sim-title", []);
+  const descId = useMemo(() => "visa-sim-desc", []);
 
   useEffect(() => {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
     closeBtnRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
       initialFocusRef?.current?.focus?.();
     };
   }, [isOpen, onClose, initialFocusRef]);
@@ -52,7 +56,8 @@ export default function ProjectDetailModal({ isOpen, onClose, initialFocusRef })
 
   if (!isOpen) return null;
 
-  const githubUrl = 'https://github.com/GamAungLahpai/migri_visa_process_simulator';
+  const githubUrl =
+    "https://github.com/GamAungLahpai/migri_visa_process_simulator";
   const videoSrc = `${import.meta.env.BASE_URL}VisaSimulator.mp4`;
 
   function togglePlay() {
@@ -86,8 +91,10 @@ export default function ProjectDetailModal({ isOpen, onClose, initialFocusRef })
                 Visa Application Process Simulator
               </h2>
               <p id={descId} className="mt-1 text-sm text-slate-300">
-                A discrete-event simulation of immigration visa workflows,
-                designed to analyze queue behavior, service efficiency, and end-to-end processing performance.
+                A simulation system designed to model Finnish immigration visa
+                processing workflows. It analyzes application flow, identifies
+                delays, and evaluates overall system efficiency through
+                realistic process modeling.
               </p>
             </div>
 
@@ -118,41 +125,58 @@ export default function ProjectDetailModal({ isOpen, onClose, initialFocusRef })
               <section>
                 <h3 className="text-sm font-semibold text-white">Overview</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  This project simulates real-world immigration visa processing
-                  using a discrete-event approach. It models applicant flow
-                  through multiple service stages and surfaces system insights
-                  such as processing time, queue length, and resource
-                  utilization.
+                  This project models real-world immigration visa processing in
+                  Finland, simulating how applications move through multiple
+                  service stages. It provides insights into waiting times,
+                  system performance, and resource utilization, helping identify
+                  bottlenecks and opportunities for efficiency improvement.
                 </p>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">Key features</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Key features
+                </h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
-                  <li>Multi-stage service point simulation (SP1–SP6)</li>
-                  <li>Event-driven engine with time progression logic</li>
-                  <li>Probabilistic distributions (Normal, Gamma, Exponential)</li>
-                  <li>Real-time metrics: queue length, processing time, utilization</li>
-                  <li>Dynamic visualization using JavaFX</li>
-                  <li>Bottleneck detection based on system load</li>
-                  <li>Persistent storage with JPA and MariaDB</li>
+                  <li>
+                    Simulated multi-stage visa processing workflows to reflect
+                    real-world systems
+                  </li>
+                  <li>
+                    Analyzed queue behavior, processing times, and resource
+                    utilization
+                  </li>
+                  <li>
+                    Generated real-time system metrics for performance
+                    evaluation
+                  </li>
+                  <li>Visualized workflow and system states using JavaFX</li>
+                  <li>
+                    Persisted simulation data using JPA (Hibernate) and MariaDB
+                  </li>
                 </ul>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">My contribution</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  My contribution
+                </h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
-                  <li>Built simulation components using OOP principles</li>
-                  <li>Worked within MVC architecture for clean separation</li>
-                  <li>Contributed unit tests with JUnit5</li>
-                  <li>Collaborated via GitHub branches and pull requests</li>
+                  <li>Developed core simulation logic using object-oriented programming principles</li>
+                  <li>Implemented structured architecture using MVC design pattern</li>
+                  <li>Contributed unit tests using JUnit5 to ensure system reliability</li>
+                  <li>Collaborated using Git with feature branches and pull requests</li>
                 </ul>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">Learning & challenges</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Learning & challenges
+                </h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
-                  <li>Applied discrete-event simulation concepts in practice</li>
+                  <li>
+                    Applied discrete-event simulation concepts in practice
+                  </li>
                   <li>Strengthened system design and architecture thinking</li>
                   <li>Learned persistence workflows using JPA ORM</li>
                   <li>Improved teamwork within an Agile workflow</li>
@@ -162,7 +186,9 @@ export default function ProjectDetailModal({ isOpen, onClose, initialFocusRef })
 
             <aside className="space-y-6">
               <section>
-                <h3 className="text-sm font-semibold text-white">Technologies</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Technologies
+                </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {TECHNOLOGIES.map((t) => (
                     <TechBadge key={t}>{t}</TechBadge>
@@ -202,10 +228,15 @@ export default function ProjectDetailModal({ isOpen, onClose, initialFocusRef })
                     {videoError && (
                       <div className="absolute inset-0 grid place-items-center bg-black/40 px-4 text-center">
                         <p className="text-sm text-slate-200">
-                          Video failed to load. Make sure the file is named{' '}
-                          <span className="font-semibold">VisaSimulator.mp4</span>{' '}
-                          and is placed in{' '}
-                          <span className="font-semibold">frontend/public/</span>.
+                          Video failed to load. Make sure the file is named{" "}
+                          <span className="font-semibold">
+                            VisaSimulator.mp4
+                          </span>{" "}
+                          and is placed in{" "}
+                          <span className="font-semibold">
+                            frontend/public/
+                          </span>
+                          .
                         </p>
                       </div>
                     )}

@@ -1,85 +1,93 @@
-import { useEffect, useMemo, useRef } from 'react';
-import TechBadge from './TechBadge.jsx';
-import ImageGallery from './ImageGallery.jsx';
-import { CloseIcon, GitHubIcon } from './icons.jsx';
+import { useEffect, useMemo, useRef } from "react";
+import TechBadge from "./TechBadge.jsx";
+import ImageGallery from "./ImageGallery.jsx";
+import { CloseIcon, GitHubIcon } from "./icons.jsx";
 
 const TECHNOLOGIES = [
-  'Java',
-  'JavaFX',
-  'JPA (Hibernate)',
-  'MariaDB',
-  'Docker',
-  'Jenkins',
-  'JUnit',
-  'JaCoCo',
-  'Maven',
+  "Java",
+  "JavaFX",
+  "JPA (Hibernate)",
+  "MariaDB",
+  "Docker",
+  "Jenkins",
+  "JUnit",
+  "JaCoCo",
+  "Maven",
 ];
 
-export default function NoteVaultDetailModal({ isOpen, onClose, initialFocusRef }) {
+export default function NoteVaultDetailModal({
+  isOpen,
+  onClose,
+  initialFocusRef,
+}) {
   const closeBtnRef = useRef(null);
 
-  const titleId = useMemo(() => 'notevault-title', []);
-  const descId = useMemo(() => 'notevault-desc', []);
+  const titleId = useMemo(() => "notevault-title", []);
+  const descId = useMemo(() => "notevault-desc", []);
 
   useEffect(() => {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
     closeBtnRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
       initialFocusRef?.current?.focus?.();
     };
   }, [isOpen, onClose, initialFocusRef]);
 
   if (!isOpen) return null;
 
-  const githubUrl = 'https://github.com/SandipFromPokhara/software-engineering-project';
+  const githubUrl =
+    "https://github.com/SandipFromPokhara/software-engineering-project";
   const screenshotBase = import.meta.env.BASE_URL;
   const screenshots = [
     {
       src: `${screenshotBase}NoteVault.png`,
-      alt: 'NoteVault project preview',
-      caption: 'Preview',
+      alt: "NoteVault project preview",
+      caption: "Preview",
     },
     {
       src: `${screenshotBase}dashboard.png`,
-      alt: 'NoteVault dashboard view',
-      caption: 'Dashboard',
+      alt: "NoteVault dashboard view",
+      caption: "Dashboard",
     },
     {
       src: `${screenshotBase}notebook_management.png`,
-      alt: 'Manage notebooks screen',
-      caption: 'Manage Notebooks',
+      alt: "Manage notebooks screen",
+      caption: "Manage Notebooks",
     },
     {
       src: `${screenshotBase}notePage.png`,
-      alt: 'Note page view',
-      caption: 'Note Page',
+      alt: "Note page view",
+      caption: "Note Page",
     },
     {
       src: `${screenshotBase}ER_Diagram.png`,
-      alt: 'Database ER diagram',
-      caption: 'Database ERD',
+      alt: "Database ER diagram",
+      caption: "Database ERD",
     },
     {
       src: `${screenshotBase}Relational_Schema.png`,
-      alt: 'Database schema diagram',
-      caption: 'Database Schema',
+      alt: "Database schema diagram",
+      caption: "Database Schema",
     },
   ];
 
   return (
-    <div role="presentation" className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm">
+    <div
+      role="presentation"
+      className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
+    >
       <div className="mx-auto flex h-full max-w-5xl items-end px-4 py-6 sm:items-center">
         <div
           role="dialog"
@@ -99,8 +107,10 @@ export default function NoteVaultDetailModal({ isOpen, onClose, initialFocusRef 
                 </span>
               </div>
               <p id={descId} className="mt-1 text-sm text-slate-300">
-                A Java-based desktop application for hierarchical note management, with strong focus on DevOps practices such as
-                CI/CD, testing, and containerization.
+                A desktop note management application focused on applying
+                real-world DevOps practices, including CI/CD automation,
+                testing, and containerized deployment for scalable and
+                maintainable software systems.
               </p>
             </div>
 
@@ -131,34 +141,51 @@ export default function NoteVaultDetailModal({ isOpen, onClose, initialFocusRef 
               <section>
                 <h3 className="text-sm font-semibold text-white">Overview</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  NoteVault is a JavaFX desktop application designed for managing hierarchical notes with secure authentication and
-                  responsive user interaction. The main focus of this project is applying real-world DevOps practices, including
-                  CI/CD automation, testing strategies, and containerized deployment.
+                  NoteVault is a Java-based desktop application designed to
+                  manage structured notes efficiently. The project emphasizes
+                  real-world software development practices, including automated
+                  testing, CI/CD pipelines, and containerization, to ensure
+                  reliability and scalability.
                 </p>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">Key features</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Key features
+                </h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
-                  <li>Hierarchical notebook and note management</li>
-                  <li>Secure authentication using BCrypt</li>
-                  <li>Responsive JavaFX UI with background threading</li>
+                  <li>
+                    Structured note and notebook management with hierarchical
+                    organization{" "}
+                  </li>
+                  <li>Secure user authentication and data handling</li>
                   <li>Automated CI/CD pipeline using Jenkins</li>
-                  <li>Containerization using Docker</li>
-                  <li>Persistent data management with MariaDB</li>
+                  <li>Containerized deployment using Docker</li>
+                  <li>Persistent storage with MariaDB and JPA (Hibernate)</li>
+                  <li>Responsive JavaFX user interface</li>
                 </ul>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">My contribution</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  My contribution
+                </h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
-                  <li>Worked across both frontend and backend </li>
-                  <li>Focused on building a scalable, maintainable application structure using OOP and design patterns</li>
-                  <li>Supported CI/CD setup and automation using Jenkins</li>
-                  <li>Contributed to testing using JUnit and coverage tooling (JaCoCo)</li>
-                  <li>Helped containerize the system using Docker</li>
-                  <li>Served as Scrum Master for Sprint 4 (planning, coordination, and sprint delivery)</li>
-                  <li>Collaborated using Git with feature branches and pull requests</li>
+                  <li>
+                    Developed both frontend and backend components of the
+                    application
+                  </li>
+                  <li>
+                    Designed scalable system structure using OOP principles and
+                    design patterns
+                  </li>
+                  <li>Implemented CI/CD automation and testing workflows</li>
+                  <li>Contributed to unit testing using JUnit and JaCoCo</li>
+                  <li>Supported Docker-based containerization</li>
+                  <li>
+                    Acted as Scrum Master, coordinating sprint planning and team
+                    workflow
+                  </li>
                 </ul>
               </section>
 
@@ -166,17 +193,24 @@ export default function NoteVaultDetailModal({ isOpen, onClose, initialFocusRef 
                 <h3 className="text-sm font-semibold text-white">Status</h3>
                 <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-300">
                   <li>This project is currently ongoing</li>
-                  <li>Focus is on improving DevOps pipeline, testing, and system reliability</li>
                   <li>
-                    Note: the repository is currently private. It will be made public once the project is finished.
+                    Focus is on improving DevOps pipeline, testing, and system
+                    reliability
+                  </li>
+                  <li>
+                    Note: the repository is currently private. It will be made
+                    public once the project is finished.
                   </li>
                 </ul>
               </section>
 
               <section>
-                <h3 className="text-sm font-semibold text-white">Screenshots</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Screenshots
+                </h3>
                 <p className="mt-2 text-xs text-slate-400">
-                  Demo video is not available for this ongoing project. Screenshots are shown below.
+                  Demo video is not available for this ongoing project.
+                  Screenshots are shown below.
                 </p>
                 <div className="mt-4">
                   <ImageGallery images={screenshots} enablePreview />
@@ -186,7 +220,9 @@ export default function NoteVaultDetailModal({ isOpen, onClose, initialFocusRef 
 
             <aside className="space-y-6">
               <section>
-                <h3 className="text-sm font-semibold text-white">Technologies</h3>
+                <h3 className="text-sm font-semibold text-white">
+                  Technologies
+                </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {TECHNOLOGIES.map((t) => (
                     <TechBadge key={t}>{t}</TechBadge>
